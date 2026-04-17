@@ -31,7 +31,7 @@ export default function Hero() {
         >
           <div className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 rounded-full overflow-hidden shadow-lg">
             <Image
-              src="/pfp me .jpg"
+              src="/pfp me.jpg"
               alt="Ashish Kumar"
               width={112}
               height={112}
