@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Home,
-  FileText,
   Code,
   Github,
   Linkedin,
@@ -15,7 +14,6 @@ import {
   Calendar,
 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
-import ResumeModal from "./ResumeModal";
 
 // Pinterest icon component
 const PinterestIcon = ({ className }: { className?: string }) => (
@@ -26,7 +24,6 @@ const PinterestIcon = ({ className }: { className?: string }) => (
 
 const dockItems = [
   { icon: Home, href: "#", label: "Home" },
-  { icon: FileText, label: "Resume", isResume: true },
   { icon: Code, href: "#projects", label: "Projects" },
   { divider: true },
   { icon: Github, href: "https://github.com/Ari-111", label: "GitHub", external: true },
@@ -39,7 +36,6 @@ const dockItems = [
 export default function FloatingDock() {
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
@@ -81,25 +77,6 @@ export default function FloatingDock() {
               }
 
               const Icon = item.icon!;
-
-              // Resume button
-              if (item.isResume) {
-                return (
-                  <motion.button
-                    key={item.label}
-                    onClick={() => setIsResumeOpen(true)}
-                    whileHover={{ scale: 1.2, y: -4 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="relative group p-1.5 sm:p-2.5 rounded-full hover:bg-[var(--border)] transition-colors flex-shrink-0"
-                    title={item.label}
-                  >
-                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--muted)] group-hover:text-[var(--primary)] transition-colors" />
-                    <span className="absolute -top-10 left-1/2 -translate-x-1/2 px-2 py-1 bg-[var(--foreground)] text-[var(--background)] text-xs rounded-md opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap hidden sm:block">
-                      {item.label}
-                    </span>
-                  </motion.button>
-                );
-              }
 
               return (
                 <motion.a
@@ -152,7 +129,6 @@ export default function FloatingDock() {
           </div>
         </motion.div>
       )}
-      <ResumeModal isOpen={isResumeOpen} onClose={() => setIsResumeOpen(false)} />
     </AnimatePresence>
   );
 }
